@@ -1,0 +1,5465 @@
+[
+  {
+    "stage": 1,
+    "cell": "1_depot_auction",
+    "start": 10000,
+    "reps": 320,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 1,
+    "cell": "1_depot_moving",
+    "start": 10000,
+    "reps": 320,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 1,
+    "cell": "1_depot_eta",
+    "start": 10000,
+    "reps": 320,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot5_auction",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot5_reserve",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "reserve",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot5_greedy",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "greedy",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot5_moving",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot5_eta",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot10_auction",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot10_reserve",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "reserve",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot10_greedy",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "greedy",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot10_moving",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot10_eta",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot20_auction",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot20_reserve",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "reserve",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot20_greedy",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "greedy",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot20_moving",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot20_eta",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot50_auction",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot50_reserve",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "reserve",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot50_greedy",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "greedy",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot50_moving",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_depot50_eta",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_0_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_0_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_10_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_10_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_25_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_25_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_50_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_50_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_10_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_10_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_25_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_25_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_50_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_ideal_50_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_0_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_0_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_10_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_10_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_25_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_25_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_50_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_50_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_10_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_10_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_25_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_25_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_50_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_fifo_50_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_0_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_0_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_10_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_10_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_25_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_25_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_50_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_50_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_10_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_10_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_25_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_25_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_50_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_depot_buffer_50_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 1,
+    "cell": "1_uniform_auction",
+    "start": 10000,
+    "reps": 320,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 1,
+    "cell": "1_uniform_moving",
+    "start": 10000,
+    "reps": 320,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 1,
+    "cell": "1_uniform_eta",
+    "start": 10000,
+    "reps": 320,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform5_auction",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform5_reserve",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "reserve",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform5_greedy",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "greedy",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform5_moving",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform5_eta",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 5,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform10_auction",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform10_reserve",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "reserve",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform10_greedy",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "greedy",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform10_moving",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform10_eta",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform20_auction",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform20_reserve",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "reserve",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform20_greedy",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "greedy",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform20_moving",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform20_eta",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform50_auction",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform50_reserve",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "reserve",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform50_greedy",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "greedy",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform50_moving",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 2,
+    "cell": "2_uniform50_eta",
+    "start": 20000,
+    "reps": 80,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 50,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_0_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_0_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_10_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_10_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_25_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_25_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_50_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_50_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_10_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_10_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_25_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_25_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_50_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_ideal_50_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "ideal",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_0_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_0_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_10_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_10_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_25_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_25_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_50_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_50_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_10_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_10_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_25_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_25_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_50_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_fifo_50_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "fifo",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_0_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_0_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_10_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_10_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_25_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_25_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.25,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_50_0_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_50_0_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.5,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_10_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_10_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_25_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_25_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.25,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_50_8_auction",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 3,
+    "cell": "3_uniform_buffer_50_8_direct",
+    "start": 30000,
+    "reps": 64,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "direct",
+      "channel": "buffer",
+      "loss_p": 0.5,
+      "rho": 0.8,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 4,
+    "cell": "4_ideal10_auction",
+    "start": 40000,
+    "reps": 112,
+    "schedules": [
+      "sync",
+      "even",
+      "random",
+      "jitter",
+      "redraw",
+      "adaptive",
+      "load",
+      "conflict"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 4,
+    "cell": "4_ideal20_auction",
+    "start": 40000,
+    "reps": 112,
+    "schedules": [
+      "sync",
+      "even",
+      "random",
+      "jitter",
+      "redraw",
+      "adaptive",
+      "load",
+      "conflict"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 4,
+    "cell": "4_fifo10_auction",
+    "start": 40000,
+    "reps": 112,
+    "schedules": [
+      "sync",
+      "even",
+      "random",
+      "jitter",
+      "redraw",
+      "adaptive",
+      "load",
+      "conflict"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 4,
+    "cell": "4_fifo20_auction",
+    "start": 40000,
+    "reps": 112,
+    "schedules": [
+      "sync",
+      "even",
+      "random",
+      "jitter",
+      "redraw",
+      "adaptive",
+      "load",
+      "conflict"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "fifo",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 4,
+    "cell": "4_buffer10_auction",
+    "start": 40000,
+    "reps": 112,
+    "schedules": [
+      "sync",
+      "even",
+      "random",
+      "jitter",
+      "redraw",
+      "adaptive",
+      "load",
+      "conflict"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 4,
+    "cell": "4_buffer20_auction",
+    "start": 40000,
+    "reps": 112,
+    "schedules": [
+      "sync",
+      "even",
+      "random",
+      "jitter",
+      "redraw",
+      "adaptive",
+      "load",
+      "conflict"
+    ],
+    "case": {
+      "n": 20,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "buffer",
+      "loss_p": 0.1,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot1_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 1,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot1_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 1,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot1_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 1,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot2_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot2_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot2_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot4_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 4,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot4_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 4,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_depot4_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 4,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_gate_depot_sample_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "sample",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_gate_depot_release_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "release",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_gate_depot_both_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "both",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_clock_depot_4_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 4,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_clock_depot_8_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_clock_depot_12_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 12,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_clock_depot_16_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 16,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_slow_depot_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 3,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_hetero_depot_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.25,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_range_depot_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 12.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_long_depot_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 96,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform1_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 1,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform1_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 1,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform1_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 1,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform2_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform2_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform2_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform4_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 4,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform4_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 4,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_density_uniform4_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 4,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_gate_uniform_sample_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "sample",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_gate_uniform_release_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "release",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_gate_uniform_both_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "both",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_clock_uniform_4_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 4,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_clock_uniform_8_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_clock_uniform_12_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 12,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_clock_uniform_16_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 16,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_slow_uniform_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 3,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_hetero_uniform_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.25,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_range_uniform_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 12.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_long_uniform_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 96,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_depot_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_depot_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_depot_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_depot_rebid",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "rebid",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_depot_blind",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "depot",
+      "policy": "blind",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_shared_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "shared",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_shared_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "shared",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_shared_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "shared",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_shared_rebid",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "shared",
+      "policy": "rebid",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_shared_blind",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "shared",
+      "policy": "blind",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_edge_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "edge",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_edge_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "edge",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_edge_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "edge",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_edge_rebid",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "edge",
+      "policy": "rebid",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_edge_blind",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "edge",
+      "policy": "blind",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_uniform_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_uniform_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_uniform_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_uniform_rebid",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "rebid",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_uniform_blind",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "uniform",
+      "policy": "blind",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_cluster_auction",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "cluster",
+      "policy": "auction",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_cluster_moving",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "cluster",
+      "policy": "moving",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_cluster_eta",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "cluster",
+      "policy": "eta",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_cluster_rebid",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "cluster",
+      "policy": "rebid",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  },
+  {
+    "stage": 5,
+    "cell": "5_bid_cluster_blind",
+    "start": 50000,
+    "reps": 96,
+    "schedules": [
+      "sync",
+      "even"
+    ],
+    "case": {
+      "n": 10,
+      "density": 2,
+      "period": 8,
+      "horizon": 48,
+      "layout": "cluster",
+      "policy": "blind",
+      "channel": "ideal",
+      "loss_p": 0.0,
+      "rho": 0.0,
+      "gate": "live",
+      "reaction": 1,
+      "speed_var": 0.0,
+      "capacity": 0,
+      "qmax": 0,
+      "radius": 0.0
+    }
+  }
+]

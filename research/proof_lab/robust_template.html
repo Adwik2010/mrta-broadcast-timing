@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can changing the order remove the reversal? · 8 × 8 grid</title>
+<style>@STYLE@</style>
+</head>
+<body class="large">
+<main>
+<div class="mast"><div><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Broadcast timing</div><span><nav aria-label="Choose a grid"><a href="index.html">4 × 4 grid</a><span aria-current="page">8 × 8 grid</span></nav></div>
+<header>
+<h1>Can order remove the reversal?</h1>
+<p class="lede">Changing the processing order of simultaneous packets or the first axis of motion can change the scores. Across all 24 combinations of rule and order, staggering still helps on some starts and hurts on others.</p>
+<p class="sub">These six labeled examples were selected after a search of 256 starts. Hold each choice fixed for a mission. Compare to sync with the same rule and orders, using an independent uniform rotation.</p>
+</header>
+<noscript>This local page needs JavaScript to calculate the comparisons.</noscript>
+<div id="error" role="alert" hidden></div>
+<div id="lab" hidden>
+<section aria-labelledby="s1">
+<h2 id="s1"><b>01</b> Compare three rotations</h2>
+<p class="sub">Each robot broadcasts once in a three-tick frame. Slots are listed in robot ID order. Add the same shift to all three digits, wrapping 2 back to 0.</p>
+<div class="panel">
+<div class="between bar">
+<div class="control"><span class="label">Rule</span><div class="group" role="group" aria-label="Allocation rule" id="rules"></div></div>
+<div class="control"><span class="label">Move first</span><div class="group" role="group" aria-label="Movement priority" id="axis"></div></div>
+<div class="control"><span class="label">Sender order</span><div class="group" role="group" aria-label="Processing order at each receiver" id="orders"></div></div>
+</div>
+<div class="between bar lower">
+<div class="control"><span class="label">Start ID</span><div class="group" role="group" aria-label="Labeled start" id="starts"></div></div>
+<div class="control"><span class="label">Offset</span><div class="group" role="group" aria-label="Relative offset" id="offsets"></div></div>
+</div>
+<div class="layout">
+<div class="figure">
+<svg viewBox="0 0 346 346" id="plot" role="img" aria-label="Eight by eight grid"></svg>
+<div class="legend"><span>Robot</span><span>Target</span></div>
+<div id="coords"></div><small class="num" id="sourceCode"></small>
+</div>
+<div class="calc inset">
+<div class="between"><h3 id="title"></h3><span class="kicker">Lower F is better</span></div>
+<p class="sub" id="settingNote"></p>
+<p class="sub">F adds the first visits to T0, T1 and T2 in moves. The gap is F under sync minus F under the chosen offset.</p>
+<table id="scores" aria-label="First visits, totals and paired savings for three common rotations">
+<thead><tr><th>Shift</th><th>Sync</th><th>F</th><th>Offset</th><th>F</th><th>Gap</th></tr></thead>
+<tbody></tbody><tfoot></tfoot>
+</table>
+<div class="result" id="result" aria-live="polite"><span id="explain"></span><output id="avg"></output></div>
+</div>
+</div>
+<details>
+<summary>How do sender order, movement order and start ID work?</summary>
+<p>A receiver merges all completion reports before it reads auction entries. With order 201 it reads sender 2 first, then 0, then 1, skipping itself and any missing packets. Within a sender it keeps the original order. This controls simultaneous receipts. It leaves robot labels and transmission slots unchanged.</p>
+<p>With x first, the robot moves one edge along x if needed, otherwise along y. With y first the priority reverses. The same settings apply to both members of each comparison.</p>
+<p>A start ID identifies one sampled layout. Read the six digits of its source code as three (x,y) pairs in robot order. For example, start 38 has code 201403 and places the robots at (2,0), (1,4), (0,3). Targets T0, T1 and T2 are at (0,1), (4,6) and (7,1).</p>
+<p>Slot digits also follow robot order. Subtract the first slot from all three modulo 3 to get the relative offset. This leaves nine offset columns. The three shifts recover all 27 schedules. Sync always uses the same slot for every robot.</p>
+<p>Each target counts on first entry, even in transit. A visit on move 2 contributes 2 to F. A positive gap means the offset reduces total waiting. The diagram shows starting positions only.</p>
+</details>
+<details>
+<summary>Check the initial distances for this start</summary>
+<p id="distanceNote"></p>
+<table id="distances" aria-label="Initial Manhattan distances from each robot to all targets"><thead><tr><th>Robot</th><th>T0</th><th>T1</th><th>T2</th><th>Nearest</th></tr></thead><tbody></tbody></table>
+<p>Each robot has one nearest target by Manhattan distance, and at least two robots share a nearest target. Equal bids between robots and later ties are still possible. ACBBA may reorder tasks when building its route.</p>
+</details>
+<details>
+<summary>How do packet ages match across rotations?</summary>
+<p>Each row gives the latest received packet age at the start of the decision step, after delivery. A dash means no packet yet. Pick a sender and check which slot it uses under each rotation.</p>
+<div class="control"><label for="sender">Sender</label><select id="sender"><option>0</option><option>1</option><option>2</option></select><span id="sends" class="num"></span></div>
+<table id="ages" aria-label="Packet age histories for each sender slot"></table>
+<table id="laterAges" aria-label="Packet ages for ticks thirteen through twenty-four"></table>
+<p>Both lists use each slot once. For slot s, the age at tick t is absent for t ≤ s and otherwise 1 + ((t − s − 1) mod 3). These histories follow from one-tick delivery. The match is across three rotations for each sender. Individual pairs can differ, as can joint timing, packet contents and bid ages.</p>
+</details>
+</div>
+</section>
+<section aria-labelledby="s2">
+<h2 id="s2"><b>02</b> Add the gaps by column</h2>
+<p class="sub">Each entry sums three rotations. Pick any entry to change the comparison above. The outlined cell is the current example.</p>
+<div class="panel inset">
+<div class="between"><h3 id="matrixTitle"></h3><div class="group" id="rules2" role="group" aria-label="Rule used for the grid and table"></div></div>
+<div class="between conventions"><div class="control"><span class="label">Move first</span><div class="group" id="axis2" role="group" aria-label="Movement priority for table and grid"></div></div><div class="control"><span class="label">Sender order</span><div class="group" id="orders2" role="group" aria-label="Sender order for table and grid"></div></div></div>
+<div class="matwrap"><table id="matrix" aria-label="Sum of paired gaps over the three rotations"></table></div>
+<a href="#s1" id="inspect"></a>
+<div class="proof">
+<div><h3 class="pos">First two starts</h3><p id="posProof"></p></div>
+<div><h3 class="neg">Last four starts</h3><p id="negProof"></p></div>
+</div>
+<p class="note">Sync contributes zero. For every other column the first group totals at least +2 and the second at most −1. Divide by 2 × 3 and 4 × 3 respectively for the mean per start and rotation.</p>
+</div>
+<div class="panel">
+<details>
+<summary>Check all 192 nonsynchronous columns</summary>
+<p>Each row below represents eight offsets, 001 through 022. The smallest sum for the first group and the largest for the second give the weakest bounds in that row. Select a row to load its settings in the table above.</p>
+<table id="audit" aria-label="Extreme group totals across all eight nonsynchronous offsets"><thead><tr><th>Rule and orders</th><th>First two<br>minimum</th><th>Last four<br>maximum</th></tr></thead><tbody></tbody></table>
+</details>
+</div>
+</section>
+<section aria-labelledby="s3">
+<h2 id="s3"><b>03</b> Mix the schedules</h2>
+<p class="sub">Give each offset a whole-number weight from 0 to 999. Its probability is its weight divided by the total. The same weights apply to every start and both rules.</p>
+<p id="activeOrder" class="sub"></p>
+<div class="panel inset">
+<div class="between"><h3>Offset weights</h3><div id="presets" class="group"><button id="equal">All nine</button><button id="even">Even spacing</button><button id="single">Use selected offset</button><button id="sync">Sync only</button></div></div>
+<div id="weights"></div>
+<div id="invalid" role="alert" hidden></div>
+<div id="mix">
+<div id="qline" class="between"></div>
+<table id="results" aria-label="Exact mean gaps and bounds, by allocation rule">
+<thead><tr><th>Rule</th><th>First two<br>mean ≥ q/3</th><th>Last four<br>mean ≤ −q/12</th><th>Both bounds</th></tr></thead>
+<tbody aria-live="polite"></tbody>
+</table>
+<p id="conclusion" class="note"></p>
+<details style="margin-top:16px;padding:14px 0 0">
+<summary>Which starts help or hurt under these weights?</summary>
+<p>Read across each start to compare its mean gap for the two rules. A positive result saves waiting time. To recover the group means, average the first two entries or the last four in each column.</p>
+<table id="means" aria-label="Weighted mean gap at each start"><thead><tr><th>Start</th><th>CBAA</th><th>ACBBA</th></tr></thead><tbody></tbody></table>
+</details>
+</div>
+</div>
+<div class="panel">
+<details id="joint">
+<summary>Mix rules, orders and offsets together</summary>
+<p>Give each combination its own weight. To allow different rules to use different offsets, add a row for each choice. These weights are separate from the nine above. Each row compares against sync with its own rule and orders.</p>
+<div id="jointRows"></div>
+<div class="group"><button id="addJoint">Add selected combination</button><button id="resetJoint">Restore example</button></div>
+<div id="jointError" role="alert" hidden></div>
+<div id="jointResult" aria-live="polite"></div>
+</details>
+<details open><summary>Why this covers every start-independent mixture</summary>
+<p>Let q be the probability of an offset other than 000. Every nonsynchronous column has a first-group mean of at least 2/6 and a last-group mean of at most −1/12. All sync columns have zero gap. Multiply the column means by their probabilities and add to get at least q/3 and at most −q/12.</p>
+<p>This works for any joint distribution over rule, axis priority, sender order and offset, provided the draw is independent of the start. Once drawn, these choices stay fixed. Apply a fresh independent uniform rotation and compare with sync under the same choices. The proof also covers probabilities the controls cannot enter.</p>
+<p>When q is positive, the first group must contain a start with positive expected saving and the second a start with negative expected saving. The starts can depend on the rule and mixture. An individual rotation can go against its group. When q is zero, both means vanish.</p>
+</details>
+<details><summary>Scope and source records</summary>
+<p>The six labeled layouts were chosen after evaluating 256 sampled starts. The sampling filter required unique individual nearest targets and at least one shared nearest target. Give the first two equal weight and the last four equal weight within their respective groups. The result establishes existence in this setting. It gives no estimate of frequency in new missions or after relabeling.</p>
+<p>These two specific grid controllers process direct records. CBAA bids for individual goals and ACBBA builds routes. The scheduler uses ideal one-tick delivery and eight three-tick frames. The final move follows packet delivery at tick 24. Point robots can overlap and transit counts as service. The axis priority and sender order stay fixed throughout each mission.</p>
+<p>The page uses 3,888 archived runs. The map shows initial positions only. Every target in these runs was reached by move 18, within the 25-move horizon. Each run sent 24 packets and had 48 directed receipts. To inspect a source record, use the file under <code>boundary/robust_data</code> for the displayed start ID, then match rule, xfirst (1 for x first), order and phases. F is computed directly from T0, T1 and T2.</p>
+</details>
+</div>
+</section>
+<footer><div class="between"><div class="kicker">6 starts × 27 slots × 24 settings</div><div class="kicker pos" id="status"></div></div></footer>
+</div>
+</main>
+<script type="application/json" id="positions">@POSITIONS@</script>
+<script type="application/json" id="records">@DATA@</script>
+<script>@SCRIPT@</script>
+</body>
+</html>

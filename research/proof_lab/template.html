@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When does staggering help? · Map A</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<main>
+<div class="mast"><div><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Broadcast timing</div><span><nav aria-label="Choose a grid"><span aria-current="page">4 × 4 grid</span><a href="robust.html">8 × 8 grid</a></nav></div>
+<header>
+<h1>When does staggering help?</h1>
+<p class="lede">Keep the auction rule fixed and change when the robots broadcast. Any mixture that sometimes separates broadcast slots cuts average waiting on at least one of these five starts and increases it on another.</p>
+<p class="sub">The mixture stays the same across starts. These five labeled examples were chosen after enumeration. Each draw gets an independent, uniform shift of all three slots.</p>
+</header>
+<noscript>This local page needs JavaScript to calculate the comparisons.</noscript>
+<div id="error" role="alert" hidden></div>
+<div id="lab" hidden>
+<section aria-labelledby="s1">
+<h2 id="s1"><b>01</b> Compare three rotations</h2>
+<p class="sub">A slot is a tick within a three-tick frame. Add the same rotation to all three digits, wrapping 2 back to 0.</p>
+<div class="panel">
+<div class="between bar">
+<div class="control"><span class="label">Rule</span><div class="group" role="group" aria-label="Allocation rule" id="rules"></div></div>
+<div class="control"><span class="label">Start</span><div class="group" role="group" aria-label="Labeled start" id="starts"></div></div>
+<div class="control"><span class="label">Offset</span><div class="group" role="group" aria-label="Relative offset" id="offsets"></div></div>
+</div>
+<div class="layout">
+<div class="figure">
+<svg viewBox="0 0 262 254" id="plot" role="img" aria-label="Map A"></svg>
+<div class="legend"><span>Robot</span><span>Target</span></div>
+<div id="coords"></div>
+</div>
+<div class="calc inset">
+<div class="between"><h3 id="title"></h3><span class="kicker">Lower F is better</span></div>
+<p class="sub">F adds the first visits to T0, T1 and T2 in moves. The gap is F under sync minus F under the chosen offset.</p>
+<table id="scores" aria-label="First visits, totals and paired savings for three common rotations">
+<thead><tr><th>Shift</th><th>Sync</th><th>F</th><th>Offset</th><th>F</th><th>Gap</th></tr></thead>
+<tbody></tbody><tfoot></tfoot>
+</table>
+<div class="result" id="result" aria-live="polite"><span id="explain"></span><output id="avg"></output></div>
+</div>
+</div>
+<details>
+<summary>How do I read the map and the score?</summary>
+<p>Read the start code from left to right for robots 0, 1 and 2. Each hexadecimal digit gives 4x + y. For example, C is 12, so its cell is (3,0). Robots retain their labels throughout. Targets T0, T1 and T2 are at (0,1), (1,0) and (1,2).</p>
+<p>Slot digits also follow robot order. Subtract the first slot from all three modulo 3 to get the relative offset. This leaves nine offset columns. The three shifts recover all 27 schedules. Sync always uses the same slot for every robot.</p>
+<p>Each target counts on first entry, even in transit. A visit on move 2 contributes 2 to F. A positive gap means the offset reduces total waiting. The diagram shows starting positions only.</p>
+</details>
+<details>
+<summary>How do packet ages match across rotations?</summary>
+<p>Each row gives the latest received packet age at the start of the decision step, after delivery. A dash means no packet yet. Pick a sender and check which slot it uses under each rotation.</p>
+<div class="control"><label for="sender">Sender</label><select id="sender"><option>0</option><option>1</option><option>2</option></select><span id="sends" class="num"></span></div>
+<table id="ages" aria-label="Packet age histories for each sender slot"></table>
+<p>Both lists use each slot once. For slot s, the age at tick t is absent for t ≤ s and otherwise 1 + ((t − s − 1) mod 3). These histories follow from one-tick delivery. The match is across three rotations for each sender. Individual pairs can differ, as can joint timing, packet contents and bid ages.</p>
+</details>
+</div>
+</section>
+<section aria-labelledby="s2">
+<h2 id="s2"><b>02</b> Add the gaps by column</h2>
+<p class="sub">Each entry sums three rotations. Pick any entry to change the comparison above. The outlined cell is the current example.</p>
+<div class="panel inset">
+<div class="between"><h3 id="matrixTitle"></h3><div class="group" id="rules2" role="group" aria-label="Rule used for the grid and table"></div></div>
+<div class="matwrap"><table id="matrix" aria-label="Sum of paired gaps over the three rotations"></table></div>
+<a href="#s1" id="inspect"></a>
+<div class="proof">
+<div><h3 class="pos">First two starts</h3><p id="posProof"></p></div>
+<div><h3 class="neg">Last three starts</h3><p id="negProof"></p></div>
+</div>
+<p class="note">Sync contributes zero. For every other column the first group totals at least +2 and the second at most −1. Divide by 2 × 3 and 3 × 3 respectively for the mean per start and rotation.</p>
+</div>
+</section>
+<section aria-labelledby="s3">
+<h2 id="s3"><b>03</b> Mix the schedules</h2>
+<p class="sub">Give each offset a whole-number weight from 0 to 999. Its probability is its weight divided by the total. The same weights apply to every start and both rules.</p>
+<div class="panel inset">
+<div class="between"><h3>Offset weights</h3><div id="presets" class="group"><button id="equal">All nine</button><button id="even">Even spacing</button><button id="single">Use selected offset</button><button id="sync">Sync only</button></div></div>
+<div id="weights"></div>
+<div id="invalid" role="alert" hidden></div>
+<div id="mix">
+<div id="qline" class="between"></div>
+<table id="results" aria-label="Exact mean gaps and bounds, by allocation rule">
+<thead><tr><th>Rule</th><th>First two<br>mean ≥ q/3</th><th>Last three<br>mean ≤ −q/9</th><th>Both bounds</th></tr></thead>
+<tbody aria-live="polite"></tbody>
+</table>
+<p id="conclusion" class="note"></p>
+<details style="margin-top:16px;padding:14px 0 0">
+<summary>Which starts help or hurt under these weights?</summary>
+<p>Read across each start to compare its mean gap for the two rules. A positive result saves waiting time. To recover the group means, average the first two entries or the last three in each column.</p>
+<table id="means" aria-label="Weighted mean gap at each start"><thead><tr><th>Start</th><th>CBAA</th><th>ACBBA</th></tr></thead><tbody></tbody></table>
+</details>
+</div>
+</div>
+<div class="panel">
+<details open><summary>Why this covers every start-independent mixture</summary>
+<p>Let q be the total probability outside 000. For each rule, multiply each column’s two group means by its probability and add. The first mean is at least q/3 and the second is at most −q/9. Linearity gives the result for any probability weights, even ones the controls cannot enter.</p>
+<p>When q is positive, the first group must contain a start with positive expected saving and the second a start with negative expected saving. The starts can depend on the rule and mixture. An individual rotation can go against its group. When q is zero, both means vanish.</p>
+</details>
+<details><summary>Scope and source records</summary>
+<p>The five labeled starts were chosen after enumeration. Each group gives its starts equal weight. The calculation establishes existence on this map, with fixed robot identities. It gives no estimate of frequency in other missions or after relabeling.</p>
+<p>These are two specific grid implementations. CBAA bids for individual goals. ACBBA builds routes. Their scheduler uses ideal one-tick delivery, four three-tick frames, one broadcast per robot per frame and a final move at tick 12. Point robots may overlap and move one edge at a time, x first. Receivers process simultaneous packets in sender order 012. The five starts do not cover all other conventions. The <a href="robust.html">8 × 8 example</a> tests all six sender orders with both movement priorities.</p>
+<p>This page recomputes the arithmetic from 270 archived runs. It does not simulate motion. All three targets were visited by move 13 in every displayed run. Look up map A, H = 13, starts and actual slots in <code>boundary/data/CBAAA.csv.gz</code> or <code>ACBBAA.csv.gz</code>. Each recorded F was checked against T0 + T1 + T2 during the build.</p>
+</details>
+</div>
+</section>
+<footer><div class="between"><div class="kicker">Map A &nbsp; / &nbsp; 5 starts × 27 slots × 2 rules</div><div class="kicker pos" id="status"></div></div></footer>
+</div>
+</main>
+<script type="application/json" id="records">@DATA@</script>
+<script>@SCRIPT@</script>
+</body>
+</html>

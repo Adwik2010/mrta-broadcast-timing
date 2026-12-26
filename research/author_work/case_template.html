@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last task · A six-robot simulation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#172b3a;font:16px/1.42 "Segoe UI",Arial,sans-serif}main{max-width:1080px;margin:auto;padding:25px 34px}header{border-top:3px solid #193949;padding-top:13px;display:flex;gap:8px;justify-content:space-between;color:#405868;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+h1{font:500 clamp(35px,5vw,58px)/1 Georgia,serif;letter-spacing:-1.4px;margin:19px 0 12px}
+p{margin:5px 0 14px;max-width:880px}.lead{font-size:17px}.control{display:flex;align-items:center;gap:10px;margin:16px 0 12px}button{background:white;border:1px solid #bac7ce;color:#153343;padding:8px 12px;border-radius:5px;font:600 14px "Segoe UI",sans-serif;cursor:pointer}input{width:100%;flex:1;min-width:50px;accent-color:#20577a;cursor:pointer}button:hover,button[aria-pressed=true]{background:#173c52;color:white}button:disabled{opacity:.38}button:focus-visible,input:focus-visible{outline:3px solid #eabd47;outline-offset:1px}
+output{font-size:21px;font-variant-numeric:tabular-nums;min-width:88px;font-weight:700}
+#jumps{display:flex;gap:6px;flex-wrap:wrap}.notes{border-left:3px solid #207767;padding:7px 15px;background:#e0eae5;min-height:68px;margin:12px 0 17px;display:flex;align-items:center;font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{background:#fff;border:1px solid #d1d8d9;padding:13px 17px 11px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row b{font-size:19px}.row span{font-size:14px;font-weight:700;color:#435c6d}svg{width:100%;height:clamp(270px,36vw,370px);display:block;margin:4px 0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 19px;margin:12px 0;font-size:14px}.legend strong{font-weight:700}.agent0{color:#005f91}.agent1{color:#a24300}.agent5{color:#684887}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}td,th{border-top:1px solid #e1e7e9;padding:4px 0;text-align:left}th{font-weight:600}td:last-child{text-align:right}.tiny{font:13px/1.5 "Segoe UI",sans-serif;color:#455b67}summary{cursor:pointer;font-weight:700}details{margin-top:18px;padding:15px 0 0;border-top:1px solid #afc1c4}details p{margin:10px 0;font-size:15px}.result{font-weight:650;font-size:16px;padding-top:7px;margin:3px 0} @media(max-width:720px){main{padding:14px}.pair{grid-template-columns:1fr}.control{gap:7px}.control button{padding:8px 10px}header{letter-spacing:.5px;font-size:10px}#jumps button{font-size:12px;padding:6px 7px}.notes{font-size:15px;min-height:96px}svg{height:min(86vw,390px)}output{font-size:17px;min-width:67px}.row b{font-size:17px}.row span{font-size:13px}}
+</style>
+<main>
+<header><span>Robot task allocation &nbsp; / &nbsp; Mission replay</span><span>Six robots · Ten tasks</span></header>
+<h1>One task finishes five ticks later</h1>
+<p class="lead">The robots agree on their first six jobs. Both teams deliver every broadcast. Follow the gold target at (14, 1) to see why a later assignment changes hands.</p>
+<div class="control"><output id="label" for="tick">Tick 7</output><button type="button" id="prev" aria-label="Previous tick">←</button><input type="range" aria-label="Decision tick" id="tick" min="0" max="18" value="7"><button type="button" id="next" aria-label="Next tick">→</button></div>
+<div id="jumps"></div>
+<div class="notes" id="explain" role="status"></div>
+<div class="pair"><section id="a"></section><section id="b"></section></div>
+<div class="legend"><strong class="agent0">● Robot 0</strong><strong class="agent1">● Robot 1</strong><strong class="agent5">● Robot 5</strong><span>■ Open task</span><span>× Served</span><span>◎ Last task</span><span>Lines show travel since launch.</span></div>
+<p class="tiny">The three colored paths follow the robots involved in the decisive claim. Other robots appear in gray. Markers can overlap at shared cells. Served tasks use the observer’s log. Each robot can still target a task whose completion it has yet to learn. One tick is one move. Coordinates start at the lower left.</p>
+<details open><summary>Why the comparison matters</summary>
+<p>Both schedules use 24 broadcasts and 120 directed receipts over the mission. At tick zero all robots send together. In the following three frames one team stays synchronized and the other spreads out transmissions. Reports take one tick to arrive. When claims have the same timestamp, the smaller robot ID wins.</p>
+<p>Both teams finish every task. The nine other first visits are identical. The synchronized team accumulates 78 ticks of task waiting and the staggered team accumulates 83. The simulation continues to the common horizon of 31 moves. The display ends when the last task finishes.</p>
+<p>This example was selected during an internal AI audit of the stored results for scenario 5206852, rotation 3. The other five rotations tie at 78. Across the full 320-scenario experiment, even spacing under a common opening reduced average waiting on 57 scenarios, tied on 148 and increased it on 115. The example illustrates a possibility and cannot establish how often this particular mechanism occurs.</p></details>
+</main>
+<script>
+const data=__TRACE__, el=id=>document.getElementById(id),focusIDs=[0,1,5],colors=['#006da6','#b54a00','#64777e','#64777e','#64777e','#705395'];
+const asPair=v=>v?'('+v.join(', ')+')':'Idle', X=p=>24+p[0]*18,Y=p=>345-p[1]*18;
+const stops=[[0,'Opening'],[6,'New claim'],[7,'New choices'],[9,'Priority'],[13,'First finish'],[18,'Both finish']];
+el('jumps').innerHTML=stops.map(([n,s])=>'<button data-n="'+n+'">'+n+' · '+s+'</button>').join('');
+const dots=(p,r,f,stroke='none',sw=1)=>'<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="'+r+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+const tx=(x,y,s,f='#445960',size=11)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="600" text-anchor="middle" fill="'+f+'">'+s+'</text>';
+function chart(d,j,k){
+ let lines='';
+ for(let a=0;a<=18;a++){
+  lines+='<path d="M'+(24+a*18)+' 21 V345 M24 '+(21+a*18)+' H348" stroke="#dde6e7" stroke-width=".9"/>';
+  if((a%3===0&&a!==15)||a===14)lines+=tx(X([a,0]),366,a);
+  if(a%3===0)lines+=tx(9,Y([0,a])+4,a)
+ }
+ for (let i of focusIDs){
+  let pts=d.p.slice(0,k+1).map(v=>X(v[i])+','+Y(v[i])).join(' ');
+  lines+='<polyline stroke="'+colors[i]+'" stroke-width="3.6" opacity=".76" fill="none" stroke-linejoin="round" points="'+pts+'"/>'
+ }
+ data.tasks.forEach((p,i)=>{
+  let x=X(p),y=Y(p);
+  if(i===4)lines+=dots(p,14,'#ffefae','#aa7600',2.5);
+  if(d.first[i]<=k)lines+='<path d="M'+(x-4)+' '+(y-4)+'l8 8m0 -8l-8 8" stroke="#65858d" stroke-width="2.5"/>'
+  else lines+='<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#223e4d" stroke="#fff"/>';
+ });
+ let p=d.p[k];for(let i of [2,3,4,5,1,0]){
+  let r=focusIDs.includes(i)?9:7.5;
+  lines+=dots(p[i],r,colors[i],'#fff',1.3)+tx(X(p[i]),Y(p[i])+3.7,i,'white',11)
+ }
+ let txt=focusIDs.map(i=>'<tr><th class="agent'+i+'">Robot '+i+'</th><td>'+asPair(p[i])+'</td><td>'+asPair(data.tasks[d.g[k][i]])+'</td></tr>').join('');
+ let m=d.first.filter(t=>t<=k).length, arrivals=d.tx.map((ss,i)=>ss.includes(k-1)?i:null).filter(i=>i!==null);
+ return '<div class="row"><b>'+['Synchronized','Evenly spaced'][j]+'</b><span>'+m+' of 10 served</span></div><svg viewBox="0 0 372 372" role="img" aria-label="Recorded positions on the grid at tick '+k+'">'+lines+'</svg><table><tr><th>Robot</th><th>Position</th><th style="text-align:right">Current goal</th></tr>'+txt+'</table><div class="tiny" style="padding-top:6px">Reports arriving now from '+(arrivals.length===6?'all robots':arrivals.length?'robot '+arrivals[0]:'no robots')+'</div><div class="result">Gold target '+(k>=d.first[4]?'served at tick '+d.first[4]:'still open')+'</div>'
+}
+function story(t){
+ if(t===0)return 'Every robot has a different nearest task. They send their first claims together. Each receiver learns the five other choices at tick 1.';
+ if(t<=4)return 'Both teams know the opening claims and are moving toward the same six distinct destinations. No one has finished yet.';
+ if(t===5)return 'Two tasks finish. Robot 1 now chooses (11, 4). Neither team has broadcast this new claim yet.';
+ if(t===6)return 'The staggered team’s robot 1 sends its claim on (11, 4). It reaches that task one tick later, just as the claim reaches the other robots.';
+ if(t===7)return 'With synchrony, only robot 1 picks gold. With staggering, robots 0 and 5 know that (11, 4) is claimed, so they also pick gold. All three claims have the same timestamp.';
+ if(t===8)return 'Robot 0 now broadcasts its gold claim under staggering. It has farther to travel than robot 1, but its lower ID gives it priority.';
+ if(t<=10)return 'With staggering, robot 1 has heard robot 0’s winning claim and turns away. With synchrony, robot 1 continues toward gold. The two teams now have different routes to the last task.';
+ if(t<=12)return 'Nine tasks have been served at identical times. The only remaining task is gold. With synchrony, robot 1 is closing in. With staggering, robot 0 still has farther to go.';
+ if(t<18)return 'Robot 1 served gold at tick 13 under synchrony. The staggered team still needs '+(18-t)+(t===17?' tick':' ticks')+' to reach the same task.';
+ return 'Robot 0 reaches gold at tick 18. No task was missed. The five extra ticks on this single task explain the entire difference in summed waiting.';
+}
+function render(k){
+ k=Math.max(0,Math.min(18,k));el('tick').value=k;el('label').textContent='Tick '+k;el('explain').textContent=story(k);
+ el('prev').disabled=k===0;el('next').disabled=k===18;
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===k));
+ ['a','b'].forEach((id,j)=>el(id).innerHTML=chart(data.runs[j],j,k))
+}
+el('tick').oninput=e=>render(+e.target.value);el('prev').onclick=()=>render(+el('tick').value-1);el('next').onclick=()=>render(+el('tick').value+1);
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>render(+b.dataset.n));render(7);
+</script></html>

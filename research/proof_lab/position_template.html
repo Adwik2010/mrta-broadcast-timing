@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What is one bit worth? · Broadcast timing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163345;background:#f8f8f3;font:16px/1.46 'Segoe UI',Arial,sans-serif}
+main{max-width:1060px;width:93%;margin:auto;padding:24px 0 68px}nav,.tabs,.line{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+nav{justify-content:space-between;border-bottom:1px solid #284657;padding:0 0 16px}
+.k,nav,.small{font:700 12px/1.35 Consolas,monospace;text-transform:uppercase;letter-spacing:.09em}
+a{color:#006356}h1{font:600 clamp(35px,5vw,55px)/1.04 Georgia;margin:30px 0 12px;letter-spacing:-.04em}
+h2{font-size:21px;line-height:1.24;margin:0 0 11px}p{margin:0 0 14px}header p{max-width:810px;color:#415666;font-size:18px}
+button,select{font:600 15px 'Segoe UI',sans-serif;min-height:39px;border:1px solid #b5c5c6;color:inherit;background:#fff;padding:8px 14px;border-radius:6px}
+button{cursor:pointer}button:hover{box-shadow:inset 0 0 0 1px #00695a}button:focus-visible,select:focus-visible{outline:3px solid #de6b20;outline-offset:2px}
+button[aria-pressed=true]{background:#163345;color:#fff;border-color:#163345}
+section{margin-top:22px;border-top:1px solid #bdc8c8;padding:21px 0 0}.cols{display:grid;grid-template-columns: minmax(256px, .85fr) minmax(370px,1.43fr);gap:clamp(20px,4vw,58px)}
+#map{display:grid;grid-template-columns: repeat(8,1fr);gap:3px;padding:7px 0 10px}
+#map button{aspect-ratio:1;padding:0;font:700 16px Consolas,monospace;min-height:0;border:1px solid #bdcdcb;border-radius:3px}
+#map .p1{background:#b5e2d5;color:#004738}#map .p2{background:#ffdcad;color:#763915}#map .t{background:#213c50;color:white;cursor:default;opacity:1}
+.k{color:#516874}small,.note{color:#536574;font-size:14px}.line{justify-content:space-between}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
+.results div{border-top:3px solid #178277;padding:14px 14px 12px;background:white}
+.results b{display:block;font:600 clamp(27px,3.2vw,40px)/1.12 Georgia;margin:7px 0}.loss{color:#9b361c}.win{color:#006657}
+#status{margin:16px 0;min-height:2.6em}table{border-collapse:collapse;width:100%;font:14px/1.3 Consolas,monospace;text-align:right}
+th,td{padding:7px 4px;border-bottom:1px solid #d2dbd9}th{font-size:13px}th:first-child,td:first-child{text-align:left}tfoot{font-weight:bold}
+#bar{display:flex;height:15px;gap:2px;margin:8px 0 13px}#bar span{transition:width .15s}
+footer{border-top:1px solid #b7c8c4;padding:13px 0;margin-top:28px}
+@media(max-width:735px){.cols{display:block}#map{max-width:355px}.cols>div+div{margin-top:25px}.results div{padding:10px 8px}header p{font-size:16px}button{padding:7px 10px;font-size:14px}select{max-width:100%;font-size:14px}.k{font-size:11px}main{padding-top:15px}nav{font-size:11px}.tiny{font-size:12px}}
+</style>
+<main>
+<nav><span>Broadcast timing &nbsp; / &nbsp; 8 × 8 grid</span><a href="robust.html">Explore the fixed schedules ↗</a></nav>
+<header>
+<h1>What is one bit worth?</h1>
+<p>Can you speed up service on one set of launches without slowing down another on the same task map? Try a schedule that uses each robot’s own starting cell.</p>
+</header>
+<noscript>Enable JavaScript to read the locally embedded calculations.</noscript>
+<div class="line"><div class="tabs" id="tools"><button data-mode="row">Bottom row</button><button data-mode="even">Even by ID</button><button data-mode="sync">Synchronize</button><button data-mode="custom">Edit the map</button></div><select id="study" aria-label="Choose starting groups"><option value="0">Six starts · A and B</option><option value="1">Sixteen starts · C and D</option></select></div>
+<section class="cols"><div>
+<h2>Assign a slot</h2>
+<p id="instruction" class="note"></p>
+<div id="map" aria-label="Cell offsets by initial robot position"></div>
+<p class="note" id="hint"></p>
+</div>
+<div><h2>Check all 24 protocols</h2>
+<div aria-live="polite"><div class="results">
+<div><span class="k" id="group0"></span><b id="ga"></b><small id="fa"></small></div>
+<div><span class="k" id="group1"></span><b id="gb"></b><small id="fb"></small></div></div>
+<p id="status"></p></div>
+<div class="line"><label for="prot" class="k">Inspect a protocol</label><select id="prot"></select></div>
+<table aria-label="Results for the selected protocol"><thead><tr><th>Start</th><th>Slots</th><th>Relative</th><th>Sum</th><th>Best</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note" style="margin-top:10px">Sum gives task-ticks saved over three rotations before weighting. A multiplier beside the ID gives its weight if greater than one. Best is the greatest sum over all nine relative schedules for that start. Positive values mean earlier service.</p>
+</div></section>
+<section><h2>Where the guarantee ends</h2>
+<p id="count"></p><div id="bar" aria-hidden="true"></div>
+<p class="note">These are the <span id="outside"></span> other starts from the original search, each checked under 24 protocols. Comparisons share starts. Their frequencies do not estimate deployment probabilities.</p></section>
+<section><h2>Prove the upper bound</h2>
+<p>Select <strong>Bottom row</strong> and inspect horizontal-first CBAA with sender order 012. The first two rows can each save at most four task-ticks over three rotations. Even a scheduler that sees every robot’s position would be limited to eight in total under this protocol. For A, divide by two starts and three rotations. For C, the third row saves zero under this protocol. Divide the same total by three starts and three rotations.</p>
+<p>The worst saving across the 24 protocols meets the upper bound. Every B and D start uses slot 000 under the bottom-row rule. For comparison, select <strong>Even by ID</strong> and inspect the second group. Then click cells to design a different rule. The row rule was chosen after seeing the original six starts. The larger groups were selected during a later search. For D, use the integer weights in Table 7. This exercise compares independently rotated schedules. The broader result on timing distributions in the paper also covers schedules without such rotation.</p>
+<p class="note">Each robot broadcasts once every three ticks. Initial offsets are fixed before a uniform common rotation. Relative slots subtract robot 0’s offset modulo three. Each protocol specifies an allocator, preferred movement axis and order for processing simultaneous messages. Only the original labels and full auction packets are used on this page.</p>
+</section>
+<footer class="note">Private study companion · <a href="../mechanism_grid/README.md">Six starts</a> · <a href="../couplings/README.md">Sixteen starts</a> · <a href="../manuscript/paper.pdf">Read the paper</a> · All calculations run offline.</footer>
+</main>
+<script>
+const data=@ARCHIVE@;
+const el=x=>document.getElementById(x), task=[1,38,57];
+const n=x=>x>0?'+'+x:x<0?'−'+(-x):'0', style=x=>x<0?'loss':x>0?'win':'';
+let ids=[],wt=[],na=2,an='A',bn='B',dena=6,denb=12;
+function groups(){
+ const large=el('study').value==='1',g=data.groups[Number(large)];
+ ids=g.map(v=>v[0]);wt=g.map(v=>v[1]);na=large?3:2;an=large?'C':'A';bn=large?'D':'B';dena=large?9:6;denb=large?117:12;
+ el('group0').textContent='Group '+an+' · '+na+' starts';
+ el('group1').textContent='Group '+bn+' · '+(ids.length-na)+' starts';
+ el('outside').textContent=256-ids.length;draw()
+}
+let mode='row',map=Array.from({length:64},(_,i)=>+(i%8===0));
+function setMode(m){mode=m;if(m==='row')map=map.map((_,i)=>+(i%8===0));if(m==='sync')map.fill(0);draw()}
+function offsets(i){return mode==='even'?[0,1,2]:data.starts[i].map(c=>map[c])}
+function col(s){return 3*((s[1]-s[0]+3)%3)+(s[2]-s[0]+3)%3}
+function evaluate(){
+ let a=[],b=[],wins=0,ties=0,losses=0;
+ for(let h=0;h<24;h++){
+  let sa=0,sb=0;
+  for(let i=0;i<256;i++){
+   const d=data.scores[i][h][col(offsets(i))],g=ids.indexOf(i);
+   if(g<0){if(d>0)wins++;else if(d<0)losses++;else ties++}
+   else if(g<na)sa+=wt[g]*d;else sb+=wt[g]*d;
+  }a.push(sa);b.push(sb)
+ }
+ return {a:Math.min(...a),b:Math.min(...b),wins,ties,losses}
+}
+function trace(){
+ const h=+el('prot').value;
+ el('rows').innerHTML=ids.map((i,j)=>{
+  let v=offsets(i),c=col(v),s=data.scores[i][h],x=s[c];
+  return '<tr><td>'+(j<na?an:bn)+' · '+i+(wt[j]>1?' ×'+wt[j]:'')+'</td><td>'+v.join('')+'</td><td>'+data.cols[c]+'</td><td class="'+style(x)+'">'+n(x)+'</td><td>'+Math.max(...s)+'</td></tr>'
+ }).join('')
+}
+function draw(){
+ const even=mode==='even';
+ document.querySelectorAll('[data-mode]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.mode===mode));
+ el('instruction').textContent=even?'Slots 0, 1 and 2 follow robot IDs. The map is unused. Select a cell to return to your editable map.':'Click a cell to cycle its slot through 0, 1 and 2. A dark square marks a task. The lower left cell is (0, 0).';
+ el('hint').textContent=even?'No information about starting positions is needed.':'Robots use the same map independently. No robot needs to see where the others start.';
+ for(let i=0;i<64;i++){
+  const c=el('c'+i),t=task.includes(i),v=map[i];
+  c.className=t?'t':even?'':'p'+v;
+  c.textContent=t?'◆':even?'·':v;
+  c.title='('+Math.floor(i/8)+', '+i%8+') '+(t?'Task':even?'Unused':'Slot '+v);
+  c.setAttribute('aria-label',c.title)
+ }
+ const r=evaluate();
+ for(let [s,val,den] of [['a',r.a,dena],['b',r.b,denb]]){
+  el('g'+s).className=style(val);el('g'+s).textContent=n(val)+' / '+den;
+  el('f'+s).textContent=(val/den).toFixed(3)+' task-ticks, worst case'
+ }
+ el('status').textContent=r.b<0?'This rule can delay group '+bn+'. It fails the constraint.':r.a===8?'Group '+bn+' is protected. Your rule attains the largest guaranteed saving on '+an+'.':r.a>0?'Group '+bn+' is protected. The rule guarantees a gain on '+an+' below the upper bound.':'Group '+bn+' is protected. A gain on '+an+' is not guaranteed.';
+ el('count').innerHTML='<strong class="win">'+r.wins.toLocaleString('en-US')+' gains</strong> &nbsp; · &nbsp; '+r.ties.toLocaleString('en-US')+' ties &nbsp; · &nbsp; <strong class="loss">'+r.losses.toLocaleString('en-US')+' losses</strong>';
+ el('bar').innerHTML=[[r.wins,'#007862'],[r.ties,'#c4d0d3'],[r.losses,'#b73c1a']].map(([v,c])=>'<span style="background:'+c+';width:'+(v*100/((256-ids.length)*24))+'%"></span>').join('');
+ trace()
+}
+for(let y=7;y>=0;y--)for(let x=0;x<8;x++){
+ const i=8*x+y,c=document.createElement('button');c.id='c'+i;c.disabled=task.includes(i);
+ c.onclick=()=>{mode='custom';map[i]=(map[i]+1)%3;draw()};el('map').append(c)
+}
+data.labels.forEach((name,h)=>{const [p,a,o]=name.split('/');el('prot').add(new Option(p+' · '+a[0]+' first · '+o,h))});
+el('prot').onchange=trace;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+el('study').onchange=groups;groups()
+</script>
+</html>

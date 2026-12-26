@@ -1,0 +1,25 @@
+{
+  "url": "https://github.com/jlott22/CV_MRTA_Benchmark",
+  "commit": "6c7b7e5ac508a9a50cdd2938ca02c0da023c9e1e",
+  "git_blobs": {
+    "LICENSE": "0bfbcb48a442512bdf3c2b2a19751f6a17e62360",
+    "CITATION.cff": "2f69943809dbf93012f8aebc52f4a52f89da65b8",
+    "known_visit_sim/algorithms/CBAA.py": "e0e6b22c097d6b0771588bbdd50cfd015587ffe0",
+    "known_visit_sim/algorithms/base.py": "2bc5a328c0148c266b6142582f74f2457cdeee7d",
+    "known_visit_sim/core/types.py": "5ef37a9f1181f45d1cb85bbd61f56e39baca229c",
+    "known_visit_sim/comms/message.py": "f631cc370db95fb4db8fd82937595fcd49eef599",
+    "known_visit_sim/config.py": "7461c4d176ea33dcb6282f20caaa4434f878a473",
+    "known_visit_sim/generate_scenarios.py": "1aca48588697a4e986e4d2d2d65904c947443e02"
+  },
+  "upstream_git_blobs": {
+    "LICENSE": "0bfbcb48a442512bdf3c2b2a19751f6a17e62360",
+    "CITATION.cff": "2f69943809dbf93012f8aebc52f4a52f89da65b8",
+    "known_visit_sim/algorithms/CBAA.py": "3bc3e60e3ebc09de9616d5be46f61452ebf971f6",
+    "known_visit_sim/algorithms/base.py": "3ff78aefa784f6fe91a3141275ed67abb0fc4155",
+    "known_visit_sim/core/types.py": "5ef37a9f1181f45d1cb85bbd61f56e39baca229c",
+    "known_visit_sim/comms/message.py": "f631cc370db95fb4db8fd82937595fcd49eef599",
+    "known_visit_sim/config.py": "62f918399a42886eb1d053aa1fb52d0daafbc2ef",
+    "known_visit_sim/generate_scenarios.py": "0371fed2304e7b4caa010233be43551a6c25375e"
+  },
+  "changes": "Formatting and removal of comments and docstrings for this distribution. Source commit and original blob IDs identify the upstream baseline."
+}

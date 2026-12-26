@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadcast timing · Three robots, three tasks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#153446;font:16px/1.45 system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:30px 26px}h1{font:normal clamp(31px,4vw,48px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:10px 0 9px}
+p{margin:6px 0}header{margin-bottom:24px}header p,small,footer,.sub{color:#455f6b}small,footer,.sub{font-size:13px}
+.mark{letter-spacing:.14em;font-size:11px;font-weight:750;text-transform:uppercase;color:#096756}
+.controls,.pair,.stats{display:grid;gap:14px}.controls{grid-template-columns:1.6fr repeat(3,1fr);align-items:end}.pair,.stats{grid-template-columns:1fr 1fr}
+label{display:block;font-size:13px;font-weight:630}select,button{cursor:pointer;border:1px solid #b7c8ca;background:#fff;border-radius:7px;color:#153446;font:inherit;font-weight:560;padding:10px 13px;min-height:40px}
+select{width:100%;display:block;margin-top:7px;font-size:15px}button:hover,select:hover{background:#eef7f9}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #267cbe}
+section{background:#fff;border:1px solid #d0dddc;border-radius:12px;padding:18px}
+.stats{margin:18px 0;color:#fff;background:#123446;border-radius:12px;padding:16px 21px}.stats>div{display:flex;flex-flow:column;gap:3px}
+.stats>div:nth-child(2){border-left:1px solid #4e6c7c;padding-left:24px}.stats strong{font-size:clamp(19px,2.2vw,25px);font-weight:610}
+.stats small{color:#bfd3dc}.stats .k{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#9be0d5;font-weight:650}
+h2{font-size:18px;margin:0 0 3px}.pair svg{display:block;width:100%}.pair section{min-width:0;padding:16px 14px 14px}
+#aligned{border-top:4px solid #bd4905}#shifted{border-top:4px solid #006bad}.svc{padding:9px 10px;background:#f2f6f7;border-radius:7px;display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.playbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}.playbar input{min-width:145px;flex:1;accent-color:#006bad}.playbar button{font-size:14px}
+#play{background:#123446;color:white;min-width:78px}#tick{font-size:14px;min-width:93px}
+.note{padding:13px 16px;background:#e0f0eb;border-radius:8px;color:#124a42;font-size:15px}
+footer{margin-top:15px;max-width:940px}
+@media(max-width:730px){main{padding:16px 12px}.controls{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.stats{padding:14px;gap:12px}.stats>div:nth-child(2){padding-left:12px}.playbar input{order:-1;flex-basis:100%}.svc{font-size:13px}}
+</style></head><body><main>
+<header><div class="mark">Decentralized allocation &nbsp; / &nbsp; Interactive proof</div>
+<h1>When an early message sends a robot the wrong way</h1>
+<p>Keep three tasks fixed. Move the robots, change their broadcast slots and compare when each task gets served.</p></header>
+<div class="controls">
+<label>Starting positions<select id="layout"><option value="0">Shared start</option><option value="1">Separated starts</option><option value="2">Swap B and C</option></select></label>
+<label>Offset of B relative to A<select id="u"></select></label>
+<label>Offset of C relative to A<select id="v"></select></label>
+<label>Common rotation<select id="r"></select></label>
+</div>
+<div class="stats" aria-live="polite">
+<div><span class="k">This rotation</span><strong id="one"></strong><small id="single"></small></div>
+<div><span class="k">Mean of all six rotations</span><strong id="mean"></strong><small id="average"></small></div>
+</div>
+<div class="pair"><section id="aligned"></section><section id="shifted"></section></div>
+<div class="playbar"><button id="play">Play</button><button id="back" aria-label="Go back one tick">−1</button><button id="forward" aria-label="Go forward one tick">+1</button>
+<input type="range" min="0" max="72" step="1" value="4" aria-label="Elapsed ticks" id="time"><output id="tick"></output><button id="reset">Reset</button></div>
+<div class="note" id="story"></div>
+<footer><p><b>How to read the tracks.</b> All three robots move on the same line. Each row shows position after the indicated number of moves and the next chosen goal. The small hollow marker is the start. Each dashed line is a task. Numbered boxes mark the six slots of one repeating frame. Each broadcast arrives one tick later.</p>
+<p><b>Scoring.</b> Add the first service ticks of X, Y and Z. Lower totals mean earlier service. The totals show the full outcome even while the replay is paused. Every trace comes from the paper’s reservation model at period 6, distance parameter 13 and horizon 72. The illustration uses no random sampling.</p></footer>
+</main>
+<script>
+const data=__REPLAY_DATA__;
+const el=k=>document.getElementById(k), ids=['A','B','C'];
+const num=x=>Number(x.toFixed(2)).toString();
+const sum=a=>a[0].reduce((x,y)=>x+y,0);
+
+const goal={X:0,Y:28,Z:-28};
+let handle=null;
+for(const id of ['u','v','r'])for(let i=0;i<6;i++)el(id).add(new Option(i+' tick'+(i===1?'':'s'),i));
+function label(v){return v>0?'Saves '+num(v)+' task-ticks':v<0?'Costs '+num(-v)+' task-ticks':'Same total waiting'}
+function show(id,trace,slots,t){
+ const eq=id==='aligned', c=eq?'#b64600':'#006bad', title=eq?'Synchronized':'Selected offsets';
+ const axis=x=>56+(x+30)*5.04;
+ let a='<svg viewBox="0 0 484 232" role="img" aria-label="'+title+' tracks at tick '+t+'">';
+ function text(x,y,s,color='#3d5d69',align='middle',size=13,b=500){
+ a+='<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+size+'" font-weight="'+b+'" fill="'+color+'">'+s+'</text>'}
+ function line(x1,x2,y1,y2,color,w,dashed=false){
+ a+='<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" '+(dashed?'stroke-dasharray="4 4"':'')+'/>'}
+ text(9,26,'Send slots',undefined,'start');
+ for(let j=0;j<6;j++){
+ const x=115+64*j; const labels=ids.filter((v,i)=>slots[i]===j).join('');
+ a+='<rect x="'+(x-30)+'" y="7" width="58" height="30" rx="5" fill="'+(labels?c:'#f0f4f5')+'"/>';
+ text(x,27,j+(labels?' · '+labels:''),labels?'white':'#637882','middle',13,660)
+ }
+ for(let g of ['Z','X','Y']){
+ const x=axis(goal[g]), completed=trace[0]['XYZ'.indexOf(g)]<=t;
+ line(x,x,72,198,'#99aeb8',1,true);text(x,62,g+'  '+goal[g]+(completed?' ✓':''),completed?'#08725c':'#233c4b','middle',14,680)
+ }
+ for(let i=0;i<3;i++){
+ const pos=trace[1][i], x=axis(pos[t]), start=axis(pos[0]), y=92+44*i, g=trace[2][i][t];
+ text(12,y+5,ids[i],c,'start',16,700);line(48,423,y,y,'#dce6e9',2);
+ line(start,x,y,y,c,2.6);
+ a+='<circle cx="'+start+'" cy="'+y+'" r="5" stroke="'+c+'" stroke-width="1.8" fill="white"/><circle cx="'+x+'" cy="'+y+'" r="7.1" fill="'+c+'" stroke="white" stroke-width="1.3"/>';
+ if(g!=='-'){const sign=Math.sign(goal[g]-pos[t]);a+='<path fill="'+c+'" d="M'+(x+sign*10)+' '+(y-4)+'l'+(sign*6)+' 4l'+(-sign*6)+' 4z"/>'}
+ text(462,y+5,g==='-'?'idle':g,c,'middle',14,700)
+ }
+ text(226,222,'Position on the task line');text(462,222,'Goal');a+='</svg>';
+ el(id).innerHTML='<h2>'+title+'</h2>'+a+'<div class="svc"><span>First service &nbsp; X '+trace[0][0]+' &nbsp; Y '+trace[0][1]+' &nbsp; Z '+trace[0][2]+'</span><b>Total '+sum(trace)+'</b></div>'
+}
+function render(){
+ const [k,u,v,r,t]=['layout','u','v','r','time'].map(id=>+el(id).value);
+ const get=(u,v,r)=>data[[k,u,v,r].join('')];
+ const left=get(0,0,r), right=get(u,v,r);
+ let L=0,R=0;for(let j=0;j<6;j++){L+=sum(get(0,0,j));R+=sum(get(u,v,j))}
+ const slots=[r,(u+r)%6,(v+r)%6];
+ show('aligned',left,[r,r,r],t);show('shifted',right,slots,t);
+ el('tick').textContent='Tick '+t+' of 72';
+ el('one').textContent=label(sum(left)-sum(right));
+ el('mean').textContent=label((L-R)/6);
+ el('single').textContent='Selected '+sum(right)+'  /  synchronized '+sum(left);
+ el('average').textContent='Selected '+num(R/6)+'  /  synchronized '+num(L/6);
+ const peer=k===1?'C':'B', loser=k===1?'B':'C',h=(k===1?slots[2]:slots[1]);
+ let s;
+ if(k===0){const gain=Math.max(0,r-slots[1]);
+ s=gain?'B warns C '+gain+' ticks before A would. C turns toward X sooner. Each move saved on the outward leg saves a second move on the return.':'C can act on either A or B. In this rotation A reports first or ties B, so C gains no time. Try rotation 4 with B at offset 2.'}
+ else{s=h>r?loser+' hears from A after move '+(r+1)+' and turns toward Y. The reservation from '+peer+' arrives after move '+(h+1)+'. This detour adds '+(2*(h-r))+' ticks to service at Z.':loser+' already knows that '+peer+' holds Y when A claims priority at X. The robot can continue straight to Z. No extra turn is needed.'}
+ el('story').textContent=s;
+}
+function stop(){clearInterval(handle);handle=null;el('play').textContent='Play'}
+function step(d){el('time').value=Math.max(0,Math.min(72,+el('time').value+d));render();if(+el('time').value===72)stop()}
+function presets(){stop();el('u').value=2;el('v').value=4;el('r').value=el('layout').value==='0'?4:0;el('time').value=4;render()}
+el('play').onclick=()=>{if(handle!==null){stop();return}if(+el('time').value===72)el('time').value=0;el('play').textContent='Pause';render();handle=setInterval(()=>step(1),230)};
+el('reset').onclick=()=>{el('layout').value=0;presets()};
+el('back').onclick=()=>{stop();step(-1)};el('forward').onclick=()=>{stop();step(1)};
+for(const id of ['time','r','u','v'])el(id).oninput=()=>{stop();render()};
+el('layout').onchange=()=>{stop();el('r').value=el('layout').value==='0'?4:0;el('time').value=4;render()};
+presets();
+</script></body></html>
+

@@ -1,0 +1,9 @@
+Formatted source checksums
+See PROVENANCE.json for original and adapted blob IDs
+Python 3.12
+SHA-256
+2899ef2e4881ba1ee7a5a1eb892572f65a713a2e479568cb19d3299992b04076  plan.md
+d3f00df4f0224e93f85cb8598c5eb337de547004753d27f143bf94757b0bcd13  bundle_run/grid.py
+dd06f4b3d77421bf1faba0cf88fdf1a0d069e9f53176d66b75aa9b47af78e1dc  bundle_run/experiment.py
+01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  bundle_run/__init__.py
+8260f0cad6b59e0eef657fd4dd74e486c54f24cb22e1d3f7a1e2b92a01700a89  PROVENANCE.json

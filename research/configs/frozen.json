@@ -1,0 +1,10 @@
+{
+  "sha256": {
+    "src/model.py": "3792bdb43a46d66ba80808e90539f48d733706ccf92b1b551c164d37a32a4825",
+    "configs/main.json": "354a284a048358cb4d4cac892c0a401f92afd59151e3af9e15dcc22173ce3167",
+    "experiment_plan.md": "78a158140543007db9ffc423655f5ddf5c94981a93c11969eebd2cfc84ede104",
+    "experiments/run.py": "6836dd1e28c3f9683786b78a20321b1af1bc1cb550ffc75227374f6a277ccc7b",
+    "experiments/design.py": "6881d7bdc25e9d9a1f48ca717c3123262e48c29430284f821f6132fea7d79fc5"
+  },
+  "scope": "Formatted distribution. Recomputed for verification of new runs."
+}
